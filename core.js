@@ -4,13 +4,15 @@
 const VERSION=1, STORAGE_KEY="buddyhub-offline-v1:"+((global.location&&new URL("./",global.location.href).pathname)||"/"), PREVIOUS_KEY=STORAGE_KEY+"-previous", TZ="Asia/Manila";
 const id=()=>global.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
 const iso=()=>new Date().toISOString();
-const dateKey=(d=new Date())=>new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(d));
+const dateFmt=new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"});
+const dateKey=(d=new Date())=>dateFmt.format(new Date(d));
 const timeKey=d=>new Intl.DateTimeFormat("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(d));
 const at=(d,t)=>new Date(d+"T"+t+":00+08:00");
 const dayAdd=(d,n)=>{let x=at(d,"12:00");x.setUTCDate(x.getUTCDate()+n);return dateKey(x)};
 const fmtDate=d=>new Intl.DateTimeFormat("en-PH",{timeZone:TZ,month:"short",day:"numeric",year:"numeric"}).format(d?.length===10?at(d,"12:00"):new Date(d));
 const shortDate=d=>new Intl.DateTimeFormat("en-PH",{timeZone:TZ,month:"short",day:"numeric"}).format(at(d,"12:00"));
-const fmtTime=d=>d?new Intl.DateTimeFormat("en-PH",{timeZone:TZ,hour:"numeric",minute:"2-digit",hour12:true}).format(new Date(d)):"—";
+const clockFmt=new Intl.DateTimeFormat("en-PH",{timeZone:TZ,hour:"numeric",minute:"2-digit",hour12:true});
+const fmtTime=d=>d?clockFmt.format(new Date(d)):"—";
 const weekday=d=>new Intl.DateTimeFormat("en-PH",{timeZone:TZ,weekday:"short"}).format(at(d,"12:00"));
 const money=n=>new Intl.NumberFormat("en-PH",{style:"currency",currency:"PHP"}).format(Number(n)||0);
 const round=n=>Math.round((Number(n)+Number.EPSILON)*100)/100;

@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "WFH Buddies · BuddyHub Offline",
+  "name": "WFH Buddies · BuddyHub",
   "short_name": "BuddyHub",
-  "description": "Offline-first timekeeping and payroll for WFH Buddies",
+  "description": "Secure, offline-first timekeeping and payroll for WFH Buddies",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
